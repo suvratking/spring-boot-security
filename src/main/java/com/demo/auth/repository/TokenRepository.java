@@ -1,6 +1,6 @@
 package com.demo.auth.repository;
 
-import com.demo.auth.token.Token;
+import com.demo.auth.entity.Token;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.util.List;

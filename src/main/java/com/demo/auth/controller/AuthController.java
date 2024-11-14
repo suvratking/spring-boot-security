@@ -1,5 +1,9 @@
-package com.demo.auth;
+package com.demo.auth.controller;
 
+import com.demo.auth.service.AuthService;
+import com.demo.auth.dto.RegisterRequest;
+import com.demo.auth.dto.AuthRequest;
+import com.demo.auth.dto.AuthResponse;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
@@ -12,6 +16,7 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
+import java.util.Map;
 
 import static com.demo.constants.ApiUrlConstant.AUTH_LOGIN;
 
@@ -42,6 +47,18 @@ public class AuthController {
     @Operation(summary = "Get refresh token")
     public void refreshToken(HttpServletRequest request, HttpServletResponse response) throws IOException {
         service.refreshToken(request, response);
+    }
+
+    @PostMapping("/changePassword")
+    @Operation(summary = "Change Password")
+    public ResponseEntity<Map<String, Object>> changePassword(@RequestBody AuthRequest request, HttpServletRequest httpRequest) throws IOException {
+        return ResponseEntity.ok(service.changePassword(request, httpRequest));
+    }
+
+    @PostMapping("/logOut")
+    @Operation(summary = "Log Out")
+    public ResponseEntity<Map<String, Object>> logOut(HttpServletRequest request) throws IOException {
+        return ResponseEntity.ok(service.logOut(request));
     }
 
 }

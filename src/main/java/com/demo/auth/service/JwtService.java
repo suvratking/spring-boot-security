@@ -1,4 +1,4 @@
-package com.demo.auth.jwt;
+package com.demo.auth.service;
 
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
@@ -32,6 +32,11 @@ public class JwtService {
   public <T> T extractClaim(String token, Function<Claims, T> claimsResolver) {
     final Claims claims = extractAllClaims(token);
     return claimsResolver.apply(claims);
+  }
+
+  public void expireToken(String token){
+    final var claim = extractAllClaims(token);
+    claim.setExpiration(new Date());
   }
 
   public String generateToken(UserDetails userDetails) {

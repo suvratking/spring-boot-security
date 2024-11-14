@@ -1,4 +1,4 @@
-package com.demo.auth;
+package com.demo.auth.dto;
 
 import com.demo.auth.token.TokenType;
 import lombok.AllArgsConstructor;
