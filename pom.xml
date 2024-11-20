@@ -8,7 +8,7 @@
         <version>3.3.5</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.demo</groupId>
+    <groupId>com.suvrat</groupId>
     <artifactId>spring-boot-security</artifactId>
     <version>0.0.1-SNAPSHOT</version>
     <name>spring-boot-security</name>
@@ -151,5 +151,14 @@
             </plugin>
         </plugins>
     </build>
+
+    <distributionManagement>
+        <repository>
+            <uniqueVersion>false</uniqueVersion>
+            <id>com.suvrat</id>
+            <name>Suvrat App</name>
+            <layout>default</layout>
+        </repository>
+    </distributionManagement>
 
 </project>
