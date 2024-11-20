@@ -50,13 +50,13 @@ public class Token {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
 
-        Token token1 = (Token) o;
+        var token1 = (Token) o;
         return expired == token1.expired && revoked == token1.revoked && Objects.equals(tokenId, token1.tokenId) && Objects.equals(token, token1.token) && tokenType == token1.tokenType && Objects.equals(user, token1.user) && Objects.equals(lastUpdate, token1.lastUpdate);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hashCode(tokenId);
+        var result = Objects.hashCode(tokenId);
         result = 31 * result + Objects.hashCode(token);
         result = 31 * result + Objects.hashCode(tokenType);
         result = 31 * result + Boolean.hashCode(expired);

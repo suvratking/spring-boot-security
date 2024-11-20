@@ -9,6 +9,7 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -23,6 +24,7 @@ import static com.demo.constants.ApiUrlConstant.AUTH_LOGIN;
 @RestController
 @RequestMapping(AUTH_LOGIN)
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "security.enabled", havingValue = "true")
 @Tag(
         name = "Auth Controller",
         description = "Authentication Controller"

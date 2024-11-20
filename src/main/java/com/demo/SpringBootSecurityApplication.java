@@ -1,18 +1,20 @@
 package com.demo;
 
-import com.demo.auth.dto.RegisterRequest;
-import com.demo.auth.service.AuthService;
+import com.demo.auth.repository.RoleRepository;
+import com.demo.auth.view.RoleView;
+import com.demo.auth.view.RoleViewOpen;
 import jakarta.annotation.PostConstruct;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
-import java.util.List;
+import java.util.Optional;
 
 @SpringBootApplication
 @RequiredArgsConstructor
 public class SpringBootSecurityApplication {
-	private final AuthService service;
+
+	private final RoleRepository roleRepository;
 
 	public static void main(String[] args) {
 		SpringApplication.run(SpringBootSecurityApplication.class, args);
@@ -20,8 +22,10 @@ public class SpringBootSecurityApplication {
 
 	@PostConstruct
 	public void init(){
-//		var req = RegisterRequest.builder().roles(List.of(152L)).mailId("suvrat777@gmail.com").name("Suvrat").password("password").build();
-//		service.register(req);
+		Optional<RoleView> roleView = roleRepository.findByRoleCode("USER", RoleView.class);
+		System.out.println(roleView);
+		Optional<RoleViewOpen> roleViewOpen = roleRepository.findByRoleCode("USER", RoleViewOpen.class);
+		System.out.println(roleViewOpen);
 	}
 
 }

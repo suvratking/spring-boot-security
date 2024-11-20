@@ -2,7 +2,6 @@ package com.demo.auth.entity;
 
 import jakarta.persistence.*;
 import lombok.*;
-import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.GrantedAuthority;
 import org.springframework.security.core.authority.SimpleGrantedAuthority;
 import org.springframework.security.core.userdetails.UserDetails;
@@ -82,13 +81,13 @@ public class BaseUser implements UserDetails {
     public boolean equals(Object o) {
         if (o == null || getClass() != o.getClass()) return false;
 
-        BaseUser baseUser = (BaseUser) o;
+        var baseUser = (BaseUser) o;
         return Objects.equals(id, baseUser.id) && Objects.equals(name, baseUser.name) && Objects.equals(isActive, baseUser.isActive) && Objects.equals(password, baseUser.password) && Objects.equals(mailId, baseUser.mailId) && Objects.equals(lastUpdate, baseUser.lastUpdate) && Objects.equals(tokens, baseUser.tokens) && Objects.equals(roles, baseUser.roles);
     }
 
     @Override
     public int hashCode() {
-        int result = Objects.hashCode(id);
+        var result = Objects.hashCode(id);
         result = 31 * result + Objects.hashCode(name);
         result = 31 * result + Objects.hashCode(isActive);
         result = 31 * result + Objects.hashCode(password);

@@ -1,3 +1,8 @@
 package com.demo.auth.view;
 
-public record RoleView(String roleCode) { }
+import org.springframework.beans.factory.annotation.Value;
+
+public record RoleView(
+        @Value("#{target.td + ' ' + target.roleCode}")
+        String roleCode
+) { }

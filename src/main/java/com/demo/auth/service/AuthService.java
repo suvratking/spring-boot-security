@@ -13,6 +13,7 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.HttpHeaders;
 import org.springframework.security.authentication.AuthenticationCredentialsNotFoundException;
 import org.springframework.security.authentication.AuthenticationManager;
@@ -31,6 +32,7 @@ import java.util.stream.Collectors;
 
 @Service
 @RequiredArgsConstructor
+@ConditionalOnProperty(name = "security.enabled", havingValue = "true")
 public class AuthService {
 
     private final UserRepository repository;
@@ -41,7 +43,9 @@ public class AuthService {
     private final RoleRepository roleRepository;
 
     public AuthResponse register(RegisterRequest request) {
-        repository.findByMailId(request.getMailId()).ifPresent(user -> {throw new RuntimeException("User Present with mail id = " + request.getMailId());});
+        repository.findByMailId(request.getMailId()).ifPresent(user -> {
+            throw new RuntimeException("User Present with mail id = " + request.getMailId());
+        });
         var roles = request.getRoles().stream().map(id -> roleRepository.findById(id).orElse(null)).filter(Objects::nonNull).collect(Collectors.toSet());
         var user = BaseUser.builder()
                 .name(request.getName())
@@ -82,8 +86,8 @@ public class AuthService {
     }
 
     public void refreshToken(HttpServletRequest request, HttpServletResponse response) throws IOException {
-        String refreshToken = getToken(request);
-        String mailId = extractUserName(request);
+        var refreshToken = getToken(request);
+        var mailId = extractUserName(request);
         if (mailId != null) {
             var user = this.repository.findByMailId(mailId).orElseThrow(() -> new UsernameNotFoundException("No user found with id = " + mailId));
             if (jwtService.isTokenValid(refreshToken, user)) {
@@ -101,7 +105,7 @@ public class AuthService {
         }
     }
 
-    private Set<GrantedAuthority> generateGrantedAuthorities(BaseUser user){
+    private Set<GrantedAuthority> generateGrantedAuthorities(BaseUser user) {
         return user.getAuthorities().stream().map(role -> new SimpleGrantedAuthority(role.toString())).collect(Collectors.toSet());
     }
 
@@ -152,19 +156,19 @@ public class AuthService {
     }
 
     private String getToken(HttpServletRequest httpRequest) {
-        final String authHeader = httpRequest.getHeader(HttpHeaders.AUTHORIZATION);
-        if (authHeader == null ||!authHeader.startsWith("Bearer ")) {
+        final var authHeader = httpRequest.getHeader(HttpHeaders.AUTHORIZATION);
+        if (authHeader == null || !authHeader.startsWith("Bearer ")) {
             throw new AuthenticationCredentialsNotFoundException("Unauthorized");
         }
         return authHeader.substring(7);
     }
 
     private String extractUserName(HttpServletRequest httpRequest) {
-        String token = getToken(httpRequest);
+        var token = getToken(httpRequest);
         return jwtService.extractUsername(token);
     }
 
-    private boolean isTokenValid(String jwt){
+    private boolean isTokenValid(String jwt) {
         return tokenRepository.findByToken(jwt)
                 .map(t -> !t.isExpired() && !t.isRevoked())
                 .orElse(false);
