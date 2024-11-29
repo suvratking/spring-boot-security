@@ -3,7 +3,6 @@ LABEL authors="suvratakumarhada"
 
 FROM openjdk:17
 EXPOSE 8080
-ADD /target/*.jar spring-boot-security.jar
-ENTRYPOINT ["java","-jar","/spring-boot-security.jar"]
-
-ENTRYPOINT ["top", "-b"]
+WORKDIR /app
+COPY /target/spring-boot-security.jar /app
+ENTRYPOINT ["java","-jar","/app/spring-boot-security.jar"]

@@ -1,0 +1,20 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: to-do
+spec:
+  selector:
+    matchLabels:
+      app: to-do
+  replicas: 2
+  template:
+    metadata:
+      labels:
+        app: to-do
+    spec:
+      containers:
+        - name: to-do
+          image: shada777/todo:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 8888
