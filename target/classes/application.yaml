@@ -1,4 +1,6 @@
 spring:
+  application:
+    name: SPRING-BOOT-SECURITY
   datasource:
     driverClassName: org.postgresql.Driver
     url: jdbc:postgresql://localhost:5435/postgres?currentSchema=admin
@@ -37,3 +39,12 @@ application:
 
 security:
   enabled: true
+
+eureka:
+  client:
+    service-url:
+      defaultZone : http://localhost:8761/eureka/
+
+
+server:
+  port: 8081

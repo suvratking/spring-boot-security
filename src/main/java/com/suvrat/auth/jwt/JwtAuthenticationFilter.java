@@ -24,7 +24,7 @@ import java.io.IOException;
 import java.util.Set;
 import java.util.stream.Collectors;
 
-import static com.suvrat.constants.ApiUrlConstant.AUTH_LOGIN;
+import static com.suvrat.constants.ApiUrlConstant.*;
 
 @Component
 @RequiredArgsConstructor
@@ -39,10 +39,10 @@ public class JwtAuthenticationFilter extends OncePerRequestFilter {
     @Override
     protected void doFilterInternal(@NonNull HttpServletRequest request, @NonNull HttpServletResponse response, @NonNull FilterChain filterChain) throws ServletException, IOException {
 
-        if (request.getServletPath().contains(AUTH_LOGIN)) {
+        /*if (request.getServletPath().contains(AUTH_LOGIN) || request.getServletPath().contains(SWAGGER_URL) || request.getServletPath().contains(API_DOC)) {
             filterChain.doFilter(request, response);
             return;
-        }
+        }*/
 
         final var authHeader = request.getHeader("Authorization");
         final String jwt;
