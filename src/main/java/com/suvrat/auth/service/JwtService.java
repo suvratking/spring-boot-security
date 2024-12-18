@@ -1,5 +1,8 @@
 package com.suvrat.auth.service;
 
+import com.fasterxml.jackson.core.type.TypeReference;
+import com.fasterxml.jackson.databind.ObjectMapper;
+import com.suvrat.auth.entity.BaseUser;
 import io.jsonwebtoken.Claims;
 import io.jsonwebtoken.Jwts;
 import io.jsonwebtoken.SignatureAlgorithm;
@@ -26,6 +29,7 @@ public class JwtService {
   private long jwtExpiration;
   @Value("${application.security.jwt.refresh-token.expiration}")
   private long refreshExpiration;
+  ObjectMapper objectMapper = new ObjectMapper();
 
   public String extractUsername(String token) {
     return extractClaim(token, Claims::getSubject);
@@ -41,8 +45,9 @@ public class JwtService {
     claim.setExpiration(new Date());
   }
 
-  public String generateToken(UserDetails userDetails) {
-    return generateToken(new HashMap<>(), userDetails);
+  public String generateToken(BaseUser userDetails) {
+    objectMapper.findAndRegisterModules();
+    return generateToken(Map.of("id", userDetails.getId(), "name", userDetails.getName()), userDetails);
   }
 
   public String generateToken(Map<String, Object> extraClaims, UserDetails userDetails) {
