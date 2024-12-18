@@ -11,10 +11,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import lombok.RequiredArgsConstructor;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestBody;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
 import java.io.IOException;
 import java.util.Map;
@@ -61,6 +58,12 @@ public class AuthController {
     @Operation(summary = "Log Out")
     public ResponseEntity<Map<String, Object>> logOut(HttpServletRequest request) throws IOException {
         return ResponseEntity.ok(service.logOut(request));
+    }
+
+    @GetMapping("/isValid")
+    @Operation(summary = "Is Valid Token")
+    public ResponseEntity<Boolean> isValidToken(@RequestParam String token) throws IOException {
+        return ResponseEntity.ok(service.isValid(token));
     }
 
 }

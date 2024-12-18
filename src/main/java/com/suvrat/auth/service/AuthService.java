@@ -173,4 +173,13 @@ public class AuthService {
                 .map(t -> !t.isExpired() && !t.isRevoked())
                 .orElse(false);
     }
+
+    public Boolean isValid(String token) {
+        try {
+            var username = jwtService.extractUsername(token);
+            return repository.findByMailId(username).filter(user -> jwtService.isTokenValid(token, user)).isPresent();
+        } catch (Exception e) {
+            return false;
+        }
+    }
 }
