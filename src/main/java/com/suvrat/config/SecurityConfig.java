@@ -35,6 +35,7 @@ public class SecurityConfig {
             "/swagger-ui/**",
             "/swagger-ui.html",
             "/webjars/**",
+            "/actuator/**"
     };
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
