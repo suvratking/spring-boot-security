@@ -37,8 +37,7 @@ public class AuthBeanConfig {
 
     @Bean
     public AuthenticationProvider authenticationProvider(){
-        var authenticationProvider = new DaoAuthenticationProvider();
-        authenticationProvider.setUserDetailsService(userDetailsService());
+        var authenticationProvider = new DaoAuthenticationProvider(userDetailsService());
         authenticationProvider.setPasswordEncoder(passwordEncoder());
         return authenticationProvider;
     }
